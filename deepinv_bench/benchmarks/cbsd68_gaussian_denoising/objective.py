@@ -32,7 +32,7 @@ class Objective(BaseObjective):
         self.physics = physics
 
     def evaluate_result(self, model):
-        device = getattr(model, "device", None)
+        device = getattr(model, "device", "cpu")
         self.physics = self.physics.to(device)
 
         metrics = [
