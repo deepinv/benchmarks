@@ -12,7 +12,13 @@ class Objective(BaseObjective):
         "cbsd68_gaussian_denoising"
     )
 
-    requirements = ["pip::deepinv[dataset,denoisers,physics]", "datasets"]
+    # Pin the pthreads OpenBLAS build so conda's libomp is never loaded;
+    # it clashes with torch's bundled libomp on macOS.
+    requirements = [
+        "libopenblas=*=*pthreads*",
+        "pip::deepinv[dataset,denoisers,physics]",
+        "datasets",
+    ]
 
     # Minimal version of benchopt required to run this benchmark.
     # Bump it up if the benchmark depends on a new feature of benchopt.

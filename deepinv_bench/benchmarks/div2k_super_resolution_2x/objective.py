@@ -13,7 +13,9 @@ class Objective(BaseObjective):
         "div2k_super_resolution_2x"
     )
 
-    requirements = ["deepinv", "datasets", "timm"]
+    # Pin the pthreads OpenBLAS build so conda's libomp is never loaded;
+    # it clashes with torch's bundled libomp on macOS.
+    requirements = ["libopenblas=*=*pthreads*", "deepinv", "datasets", "timm"]
 
     # Minimal version of benchopt required to run this benchmark.
     # Bump it up if the benchmark depends on a new feature of benchopt.

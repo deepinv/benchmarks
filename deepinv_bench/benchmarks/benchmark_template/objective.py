@@ -13,7 +13,9 @@ class Objective(BaseObjective):
         "benchmark_template"
     )
 
-    requirements = ["deepinv", "datasets", "pip::pyiqa"]
+    # Pin the pthreads OpenBLAS build so conda's libomp is never loaded;
+    # it clashes with torch's bundled libomp on macOS.
+    requirements = ["libopenblas=*=*pthreads*", "deepinv", "datasets", "pip::pyiqa"]
 
     # Minimal version of benchopt required to run this benchmark.
     # Bump it up if the benchmark depends on a new feature of benchopt.
