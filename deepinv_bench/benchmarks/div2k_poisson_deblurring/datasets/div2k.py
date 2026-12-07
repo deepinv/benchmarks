@@ -18,7 +18,7 @@ class Dataset(BaseDataset):
         "noise": ["PoissonNoise"],
         "peak": [60],
         "sigma_blur": [2],
-        "padding": ["circular"],
+        "padding": ["valid"],
         "img_size": [256],
         "debug": [False],
     }
