@@ -1,0 +1,16 @@
+plots:
+  - Deepinv Boxplot
+plot_configs:
+  PSNR:
+    plot_kind: deepinv_boxplot
+    metric: PSNR
+    scale: linear
+  SSIM:
+    plot_kind: deepinv_boxplot
+    metric: SSIM
+    scale: linear
+  LPIPS:
+    plot_kind: deepinv_boxplot
+    metric: LPIPS
+    scale: linear
+data_home: "../data"
