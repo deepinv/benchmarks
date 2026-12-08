@@ -51,8 +51,6 @@ jobs:
             # don't run on the template benchmark, which is not meant to be run
             - benchmark_dir: "deepinv_bench/benchmarks/benchmark_template"
     env:
-        HOME: /local/jtachell/runner-${{ matrix.benchmark_dir }}
-        RUNNER_TEMP: /local/jtachell/runner-${{ matrix.benchmark_dir }}/temp
         # BASH_ENV is sourced by non-login bash shells - $HOME expanded by bash
         BASH_ENV: $HOME/.profile
         # Setup conda and benchopt
@@ -72,8 +70,20 @@ jobs:
     - name: Setup runner isolation
       shell: bash
       run: |
-        rm -rf $HOME || echo "HOME "$HOME" doesn't exist"
-        mkdir -p $HOME
+        set -euo pipefail
+        if [ -z "${DEEPINV_RUNNER_ROOT:-}" ]; then
+          echo "::error::DEEPINV_RUNNER_ROOT is not set. Add it to the runner's .env file (e.g. DEEPINV_RUNNER_ROOT=/local/<user>) and restart the runner."
+          exit 1
+        fi
+        HOME="$DEEPINV_RUNNER_ROOT/runner-${{ matrix.benchmark_dir }}"
+        RUNNER_TEMP="$HOME/temp"
+        rm -rf "$HOME" || echo "HOME $HOME doesn't exist"
+        mkdir -p "$HOME"
+        echo "HOME=$HOME" >> "$GITHUB_ENV"
+        echo "RUNNER_TEMP=$RUNNER_TEMP" >> "$GITHUB_ENV"
+    # check that RUNNER_TEMP is correctly set. According to GH docs, RUNNER_* variables can't be overwritten
+    # this check can be removed afterwards
+    - run: echo "RUNNER_TEMP=$RUNNER_TEMP"
     - name: Compute cache key based on the date (monthly)
       id: get-date
       run: |
